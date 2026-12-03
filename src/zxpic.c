@@ -423,6 +423,7 @@ void zxpic_sprites(const zx_video_t *v) {
 // ---- the characters --------------------------------------------------------------------------
 // Every cell of the console's screen has a key: what's to be there.
 #define K_PLAY 0xFFFF                   // the play area's own
+#define K_NONE 0xFFFE                   // nothing known
 #define K_BLANK 0x0010                  // else a character, its colour << 8, 0x1000 for the colours' second half
 static uint16_t want[768], shown[768];
 static uint8_t over[CELLS * CELLS];     // a message's character over the play area
@@ -689,7 +690,7 @@ bool zxpic_picture(const zx_video_t *v) {
 }
 
 void zxpic_again(void) {
-    memset(shown, 0, sizeof shown);
+    for (int k = 0; k < 768; k++) shown[k] = K_NONE;
     drawn = false;
 }
 
