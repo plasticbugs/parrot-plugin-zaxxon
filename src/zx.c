@@ -51,7 +51,7 @@ static void zx_idle(uint16_t pc) {
     if (loops[i].at == pc) z80_idle_wait(0, &loops[i].w);
 }
 static void find_loops(const uint8_t *cpu) {
-    static const uint16_t at[] = {0x0000};
+    static const uint16_t at[] = {0x0072, 0x199C};
     memset(loop_at, 0, sizeof loop_at);
     int n = 0;
     for (size_t i = 0; i < sizeof at / sizeof at[0]; i++)

@@ -20,9 +20,9 @@ static uint8_t scratch[0x10000], zip[0x20000];
 static FILE *taps;
 
 void zx_port_w(int port, uint8_t d) {
-    const uint64_t t = zx_time();       // (the write's cycle; the log's times aren't compared to the attosecond)
-    const uint64_t s = t / ZX_HZ;
-    if (taps) mc_tap_at(taps, "snd2", zx_frames(), 0xFF3C + (unsigned)port, d, (int64_t)s, (uint64_t)((double)(t % ZX_HZ) / ZX_HZ * 1e18));
+    // MAME's time: a whole number of attoseconds a cycle
+    const unsigned __int128 at = (unsigned __int128)zx_time() * (1000000000000000000ull / ZX_HZ);
+    if (taps) mc_tap_at(taps, "snd2", zx_frames(), 0xFF3C + (unsigned)port, d, (int64_t)(at / MC_ATTOS_PER_SEC), (int64_t)(at % MC_ATTOS_PER_SEC));
 }
 
 static void apply(const char *n, unsigned v) {
@@ -100,9 +100,9 @@ int main(int argc, char **argv) {
             for (int i = 0; i < 224 * 256; i++) rgb[i] = p[i] < 256 ? ref_rgb[p[i]] : 0;
             mc_pix(pix, n, 256, 224, rgb);
         }
+        record(dump, n);                // (MAME sees a coin closed at its next look at the ports: after the record)
         for (int i = 0; i < s.n; i++)
             if (s.ev[i].frame == n) apply(s.ev[i].name, s.ev[i].value);
-        record(dump, n);
     }
     fclose(dump);
     fclose(taps);
