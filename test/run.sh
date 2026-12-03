@@ -273,7 +273,8 @@ b2b_fails() {
 # With no card, and with a card that has no ROMs on it (or the wrong ones),
 # the plugin says so. Playing needs the user's own set, which is never in
 # the repository: ZAXXON_CARD=card.img, tools/mkcard.sh of a folder with
-# /ARCADE/zaxxon.zip in it. Without it the runs that play are left out.
+# /ARCADE/zaxxon.zip in it, and /ARCADE/zaxxon.dip, 16 zero bytes, as the
+# cart's menu makes it. Without it the runs that play are left out.
 if wanted zaxxon; then
     PC_END=2500 run zaxxon "$kit/src" 'note "ZAXXON: no card"' 'back to the menu'
 fi
@@ -301,6 +302,9 @@ if wanted zaxxon-dips; then
             run zaxxon-dips "$kit/src" 'note "ZAXXON [0-9]+/s' 'back to the menu'
         PC_CARD=$out/card-dips.cdr PC_NEED0=/ARCADE/zaxxon.zip PC_END=16000 PC_SCRIPT="12000:key=3 12200:key= 15000:snap=page" \
             run zaxxon-dips-again "$kit/src" 'back to the menu'
+        # what the page saved is on the card, and the second run started from it (5 lives: page.png)
+        if grep -q 'settings not saved' "$out/zaxxon-dips/log.txt" || ! LC_ALL=C grep -aq DIPS "$out/card-dips.cdr"; then
+            echo "  FAIL: the settings weren't saved"; status=1; fi
     fi
 fi
 # ---- the examples ----

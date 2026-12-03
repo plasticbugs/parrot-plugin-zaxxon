@@ -72,6 +72,7 @@ makes `build/ZAXXON.CVP`. Copy it to `/PLUGINS/ARCADE` on the card.
 
 ```sh
 mkdir -p /tmp/card/ARCADE && cp zaxxon.zip /tmp/card/ARCADE
+head -c 16 /dev/zero > /tmp/card/ARCADE/zaxxon.dip      # (the cart's menu makes this one)
 tools/mkcard.sh /tmp/card /tmp/zaxxon-card.img fat32 mbr
 ZAXXON_CARD=/tmp/zaxxon-card.img test/run.sh zaxxon zaxxon-noroms zaxxon-play zaxxon-dips
 ```

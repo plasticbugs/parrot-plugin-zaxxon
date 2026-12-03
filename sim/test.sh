@@ -120,28 +120,14 @@ tree() {
 # add what your plugin's log must show, as grep -E patterns:
 # its note ('note "Saved"'), PSG bytes ('psg 9F'), MIDI ('midi 90 3C'). A
 # pattern that starts with ! must not show ('!psg.* F0').
-if wanted zaxxon; then
-    run zaxxon "$kit/src" --ms 3000 --script "500:joy=up+fire 900:joy= 1200:key=5 1500:key= 2000:joy=fire2 2300:joy="
-    expect 'back to the menu'
+if wanted zaxxon; then                  # no card: it says so
+    run zaxxon "$kit/src" --ms 2500
+    expect 'note "ZAXXON: no card"' 'back to the menu'
 fi
-if wanted zaxxon-usb; then
-    run zaxxon-usb "$kit/src" --ms 4000 --script "2000:pad=south+l 2100:lstick=1500,-900 2200:rstick=-2048,2047 2400:pad=east+up 3800:snap=usb"
-    expect 'usb: the port is a host' 'back to the menu'
-fi
-if wanted zaxxon-card; then
-    # The save src/main.c writes as it comes: SAVE_FILE in SAVE_FOLDER, 512 bytes,
-    # SAVE_MAGIC then a run count at byte 8, and its exit function's last
-    # write on the way back. When your plugin saves something else, change
-    # save= and magic=, or check your own file in place of the last line.
-    save='/PLUGINS/ZAXXON.SAV' magic=ZAXXON_1
-    run zaxxon-nocard "$kit/src" --ms 1500
-    expect 'back to the menu'
+if wanted zaxxon-noroms; then           # a card without the ROM set on it
     tree "$out/card"
-    for n in 1 2; do
-        run "zaxxon-card-folder-$n" "$kit/src" --card "$out/card" --ms 2500
-        expect 'back to the menu' "on_exit's function"
-    done
-    save_check "$out/card$save" "$magic" 2
+    run zaxxon-noroms "$kit/src" --card "$out/card" --ms 3000
+    expect 'note "ZAXXON: ' 'back to the menu'
 fi
 # ---- the examples ----
 # (left out with examples/: tools/new-plugin.py --examples keeps them)

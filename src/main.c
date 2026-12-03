@@ -81,6 +81,7 @@ static void read_roms(void) {
     if (!cvpsram_init()) stop("ZAXXON: no PSRAM", no_psram, 2);
     static const char *const no_card[] = {"NO SD CARD", "PUT THE CARD BACK IN THE CART", "AND START AGAIN"};
     if (!cvsd_card_in() || !cvsd_init() || fs_mount(&fs, cvsd_read) != FS_OK) stop("ZAXXON: no card", no_card, 3);
+    fs.write = cvsd_write;              // (the DIP switches' file)
     arc_rom_t want[ZX_ROMS_N];
     zx_roms_list(want, ROMS);
     bool menu;
