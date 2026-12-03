@@ -106,7 +106,14 @@ static void run_of(const uint8_t *px, uint8_t *out) {
     out[1] = (uint8_t)(b << 4 | a);
 }
 
+static int sprites_made;                // of the 64
+static void make_sprite(int n);
+
 int zxpic_prepare(void) {
+    if (sprites_made < 64) {
+        for (int k = 0; k < 4; k++) make_sprite(sprites_made++);
+        return 0;
+    }
     for (int k = 0; k < 8 && left; k++, left--) {
         while (made_u < next_u + 8) small_column(made_u++ % SU);
         uint8_t *const out = world + (size_t)(next_u % SU / 2) * SV * 2;
@@ -144,20 +151,18 @@ static void drop_lines(const uint8_t *px, int step, int line, uint8_t keep[24]) 
             if (k != drop) keep[o++] = (uint8_t)(g + k);
     }
 }
-static void make_sprites(void) {
-    for (int n = 0; n < 64; n++) {
-        uint8_t px[32][32];             // as the player sees it
-        for (int y = 0; y < 32; y++)
-            for (int x = 0; x < 32; x++) {
-                const int o = n * 128 + (y >> 3) * 32 + (x >> 3) * 8 + (y & 7), s = 7 - (x & 7);
-                px[x][31 - y] = (uint8_t)((rom->spr[0x4000 + o] >> s & 1) << 2 | (rom->spr[0x2000 + o] >> s & 1) << 1 | (rom->spr[o] >> s & 1));
-            }
-        uint8_t ky[24], kx[24];
-        drop_lines(px[0], 32, 1, ky);
-        drop_lines(px[0], 1, 32, kx);
-        for (int y = 0; y < 24; y++)
-            for (int x = 0; x < 24; x++) small[n][y][x] = px[ky[y]][kx[x]];
-    }
+static void make_sprite(int n) {
+    uint8_t px[32][32];                 // as the player sees it
+    for (int y = 0; y < 32; y++)
+        for (int x = 0; x < 32; x++) {
+            const int o = n * 128 + (y >> 3) * 32 + (x >> 3) * 8 + (y & 7), s = 7 - (x & 7);
+            px[x][31 - y] = (uint8_t)((rom->spr[0x4000 + o] >> s & 1) << 2 | (rom->spr[0x2000 + o] >> s & 1) << 1 | (rom->spr[o] >> s & 1));
+        }
+    uint8_t ky[24], kx[24];
+    drop_lines(px[0], 32, 1, ky);
+    drop_lines(px[0], 1, 32, kx);
+    for (int y = 0; y < 24; y++)
+        for (int x = 0; x < 24; x++) small[n][y][x] = px[ky[y]][kx[x]];
 }
 
 // ---- the board's sprites -----------------------------------------------------------------
@@ -715,6 +720,6 @@ void zxpic_init(arc_screen_t *s, const zx_roms_t *roms, uint8_t *w) {
     cover_key = 0;
     made_u = next_u = 0;
     left = SU / 2;
-    make_sprites();
+    sprites_made = 0;
     zxpic_again();
 }

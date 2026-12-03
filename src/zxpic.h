@@ -40,7 +40,8 @@
 // PSRAM (cached). The ROMs can be there too, and stay: the characters are
 // read from them as they change.
 void zxpic_init(arc_screen_t *s, const zx_roms_t *roms, uint8_t *world);
-// a piece of the world's making (a few ms each); how much is done, 0-100
+// a piece of the making of the sprites, then the world (8 ms each at the
+// most on the cart); how much is done, 0-100
 int zxpic_prepare(void);
 
 // every VBLANK: the console's sprites
