@@ -275,6 +275,8 @@ b2b_fails() {
 # the repository: ZAXXON_CARD=card.img, tools/mkcard.sh of a folder with
 # /ARCADE/zaxxon.zip in it, and /ARCADE/zaxxon.dip, 16 zero bytes, as the
 # cart's menu makes it. Without it the runs that play are left out.
+# (ZAXXON_MS: how much of the recorded game, 60,000 ms or up to 115,000, as
+# MAME plays 120 seconds of it.)
 if wanted zaxxon; then
     PC_END=2500 run zaxxon "$kit/src" 'note "ZAXXON: no card"' 'back to the menu'
 fi
