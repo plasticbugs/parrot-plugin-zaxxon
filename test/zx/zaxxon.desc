@@ -1,0 +1,31 @@
+# zaxxon.desc -- MAME's zaxxon, a record a frame (tools/mame-compare)
+system zaxxon
+magic ZXFR
+frames 3600
+pixevery 60
+
+range "work RAM" :maincpu program 0x6000 0x6fff
+share "video RAM" :videoram 0 0x3ff
+share "sprite RAM" :spriteram 0 0xff
+item "background position" : m_bg_position 0 0 2
+item "background enable" : m_bg_enable 0 0
+item "background colour" : m_bg_color 0 0
+item "foreground colour" : m_fg_color 0 0
+item "flip" : m_flip_screen 0 0
+item "interrupt enable" : m_int_enabled 0 0
+item "coin latches" : m_coin_status 0 2
+regs "main CPU registers" :maincpu PC:2 SP:2 AF:2 BC:2 DE:2 HL:2 IX:2 IY:2 AF2:2 BC2:2 DE2:2 HL2:2 I:1 R:1 IFF1:1 IFF2:1 IM:1 HALT:1
+
+# the script's names
+input coin :COIN 0x01
+input right :SW00 0x01
+input left :SW00 0x02
+input down :SW00 0x04
+input up :SW00 0x08
+input fire :SW00 0x10
+input start1 :SW100 0x04
+input start2 :SW100 0x08
+
+# the sound board's three ports (an 8255 at E03C-E03F, mirrored to FF3C)
+tap snd :maincpu program 0xe03c 0xe03f
+tap snd2 :maincpu program 0xff3c 0xff3f
