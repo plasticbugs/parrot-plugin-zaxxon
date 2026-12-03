@@ -22,6 +22,10 @@ The sounds are made by this plugin. They aren't recordings of the arcade machine
 
 ## Credits
 
-How the arcade board works comes from MAME. The full list is in the README on the plugin's page.
+- How the arcade board works: MAME's Zaxxon driver, by Nicola Salmoria and Stephane Humbert, with notes by Frank Palazzolo, BSD 3-Clause
+- The Z80: MAME's, by Juergen Buchmueller and Andrei I. Holub, BSD 3-Clause
+- Parrot Cart SDK (MIT), TinyUSB (MIT), Raspberry Pi Pico SDK (BSD 3-Clause)
 
 Zaxxon is a trademark of its owner. This plugin isn't made or approved by them.
+
+This plugin is BSD 3-Clause. Its source: <https://github.com/plasticbugs/parrot-plugin-zaxxon>
