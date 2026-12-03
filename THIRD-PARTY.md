@@ -8,6 +8,7 @@ projects and keep their original licenses:
 
 | Where | What | License |
 |---|---|---|
+| `src/zx.c`, `src/zxpic.c`, `src/zxsnd.c`, `src/zxroms.h`, `test/zx/zxref.h` | how Zaxxon's board works, its memory map, video, sound triggers and ROM list, from [MAME](https://github.com/mamedev/mame) 0.288's `src/mame/sega/zaxxon.cpp`, `zaxxon_v.cpp`, `zaxxon_a.cpp` and `zaxxon.h` (Nicola Salmoria, Stephane Humbert; the sound board's notes by Frank Palazzolo), written again in C | BSD 3-Clause (`lib/z80/LICENSE` has MAME's text) |
 | `sdk/firmware/revc/sdk/tinyusb/` | [TinyUSB](https://github.com/hathach/tinyusb) (Ha Thach and contributors), with the cart's fixes, listed in its `VENDORED.md` | MIT (`sdk/firmware/revc/sdk/tinyusb/LICENSE`) |
 | `sdk/firmware/revc/sdk/xinput.c`, `xinput.h` and the Xbox pads' driver in `cvpad.c` | ported from [OGX-Mini](https://github.com/wiredopposite/OGX-Mini)'s wired host drivers (Copyright (c) 2024 wiredOpposite, (c) 2024 OpenStickCommunity, (c) 2021 Jason Skuby, (c) 2020 Ryan Wendland), in C | MIT (in `xinput.c`) |
 | `sdk/firmware/revc/midihello/tinyusb_fix/hub.c` | TinyUSB 0.18's hub driver with one fix (used only when a plugin builds against the pico-sdk's TinyUSB) | MIT (its header) |
@@ -44,6 +45,9 @@ plugin also contains the Raspberry Pi Pico SDK's runtime (BSD
 3-Clause) and, if it uses USB, TinyUSB (MIT). Say so in your plugin's
 credits (`docs/release-checklist.md`). A plugin written in Lua (`docs/lua.md`)
 also contains Lua (MIT).
+
+Zaxxon is a trademark of its owner. This plugin isn't made or approved by
+them. The game's ROMs aren't here: the player has them.
 
 The 8x8 screen font's letter shapes come from the 1982 arcade game Mr. Do!
 

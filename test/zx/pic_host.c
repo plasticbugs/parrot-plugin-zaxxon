@@ -5,7 +5,9 @@
 // frame a list as on the cart: what the console would show, and what the
 // lists carry.
 //
-//   pic_host ZAXXON.ZIP [-frames N] [-script FILE] [-ppm DIR FRAME,FRAME...] [-from N]
+//   pic_host ZAXXON.ZIP [-frames N] [-script FILE] [-ppm DIR FRAME,FRAME...] [-from N] [-psg FILE]
+//
+// -psg: each list's sound bytes, a line a list, as the console model's log has them.
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -30,10 +32,12 @@ int main(int argc, char **argv) {
     if (argc < 2) return 2;
     uint32_t frames = 3600, from = 0;
     const char *script = NULL, *dir = NULL, *which = "";
+    FILE *psg = NULL;
     for (int i = 2; i + 1 < argc; i++) {
         if (!strcmp(argv[i], "-frames")) frames = (uint32_t)atoi(argv[++i]);
         else if (!strcmp(argv[i], "-from")) from = (uint32_t)atoi(argv[++i]);
         else if (!strcmp(argv[i], "-script")) script = argv[++i];
+        else if (!strcmp(argv[i], "-psg")) psg = fopen(argv[++i], "w");
         else if (!strcmp(argv[i], "-ppm") && i + 2 < argc) { dir = argv[++i]; which = argv[++i]; }
     }
     FILE *f = fopen(argv[1], "rb");
@@ -55,6 +59,10 @@ int main(int argc, char **argv) {
     for (uint32_t n = 1; n <= frames; n++) {
         const uint32_t drew = zxpic_stats.pictures;
         zxgame_list(&in, out);
+        if (psg && out[0] == 2) {               // (a plain list starts with its sound)
+            for (int i = 0; i < out[1]; i++) fprintf(psg, "%s%02X", i ? " " : "", out[2 + i]);
+            fputc('\n', psg);
+        }
         for (int i = 0; i < s.n; i++)
             if (s.ev[i].frame == n) apply(s.ev[i].name, s.ev[i].value);
         if (n == from) { z0 = zxpic_stats; s0 = screen.stats; memset(hist, 0, sizeof hist); pics = on = 0; }

@@ -270,26 +270,36 @@ b2b_fails() {
 # pattern that starts with ! must not show ('!psg.* F0').
 # card() puts files of yours on a card image too, FILE=/PATH:
 #   card "MS-DOS FAT32:MBRSPUD:fat32" "$out/game.rom=/GAMES/GAME.ROM"
+# With no card, and with a card that has no ROMs on it (or the wrong ones),
+# the plugin says so. Playing needs the user's own set, which is never in
+# the repository: ZAXXON_CARD=card.img, tools/mkcard.sh of a folder with
+# /ARCADE/zaxxon.zip in it. Without it the runs that play are left out.
 if wanted zaxxon; then
-    PC_END=3000 PC_SCRIPT="500:joy=up+fire 900:joy= 1200:key=5 1500:key= 2000:joy=fire2 2300:joy=" \
-        run zaxxon "$kit/src" 'back to the menu'
+    PC_END=2500 run zaxxon "$kit/src" 'note "ZAXXON: no card"' 'back to the menu'
 fi
-if wanted zaxxon-usb; then
-    PC_END=4000 PC_SCRIPT="2000:pad=south+l 2100:lstick=1500,-900 2200:rstick=-2048,2047 2400:pad=east+up 3800:snap=usb" \
-        run zaxxon-usb "$kit/src" 'usb: the port is a host' 'back to the menu'
+if wanted zaxxon-noroms; then
+    head -c 20000 /dev/zero >"$out/not-a-set.bin"
+    card "MS-DOS FAT32:MBRSPUD:noroms" "$out/not-a-set.bin=/ARCADE/zaxxon.zip"
+    PC_CARD=$out/card-noroms.cdr PC_NEED0=/ARCADE/zaxxon.zip PC_END=3000 \
+        run zaxxon-noroms "$kit/src" 'note "ZAXXON: 17 ROMs missing"' 'back to the menu'
 fi
-if wanted zaxxon-card; then
-    # The save src/main.c writes as it comes: SAVE_FILE in SAVE_FOLDER, 512 bytes,
-    # SAVE_MAGIC then a run count at byte 8, and its exit function's last
-    # write on the way back. When your plugin saves something else, change
-    # save= and magic=, or check your own file in place of the last line.
-    save='/PLUGINS/ZAXXON.SAV' magic=ZAXXON_1
-    PC_END=1500 run zaxxon-nocard "$kit/src" 'back to the menu'
-    card "MS-DOS FAT32:MBRSPUD:fat32"
-    for n in 1 2; do
-        PC_CARD=$out/card-fat32.cdr PC_END=2500 run "zaxxon-card-$n" "$kit/src" 'back to the menu' "on_exit's function"
-    done
-    card_check fat32 "MS-DOS FAT32" 2 "$save" "$magic"
+if wanted zaxxon-play; then
+    if [ -z "${ZAXXON_CARD:-}" ]; then echo "zaxxon-play: no ZAXXON_CARD, left out"; else
+        cp "$ZAXXON_CARD" "$out/card-play.cdr"      # (the run writes the DIP page's file)
+        PC_CARD=$out/card-play.cdr PC_NEED0=/ARCADE/zaxxon.zip PC_END=${ZAXXON_MS:-60000} PC_SCRIPT="$(cat "$kit/test/zx/play.script")" \
+            run zaxxon-play "$kit/src" 'note "ZAXXON [0-9]+/s 0 late' 'back to the menu'
+    fi
+fi
+if wanted zaxxon-dips; then
+    # 5 lives on the page, saved beside the set; then a pad, with the card as it was left
+    if [ -z "${ZAXXON_CARD:-}" ]; then echo "zaxxon-dips: no ZAXXON_CARD, left out"; else
+        cp "$ZAXXON_CARD" "$out/card-dips.cdr"
+        PC_CARD=$out/card-dips.cdr PC_NEED0=/ARCADE/zaxxon.zip PC_END=26000 \
+            PC_SCRIPT="12000:key=3 12200:key= 12600:joy=down 12700:joy= 13000:joy=right 13100:joy= 13400:joy=right 13500:joy= 14000:snap=page 14100:key=3 14300:key= 20000:pad=minus 20200:pad= 20600:pad=plus 20800:pad= 25500:snap=game" \
+            run zaxxon-dips "$kit/src" 'note "ZAXXON [0-9]+/s' 'back to the menu'
+        PC_CARD=$out/card-dips.cdr PC_NEED0=/ARCADE/zaxxon.zip PC_END=16000 PC_SCRIPT="12000:key=3 12200:key= 15000:snap=page" \
+            run zaxxon-dips-again "$kit/src" 'back to the menu'
+    fi
 fi
 # ---- the examples ----
 # (left out with examples/: tools/new-plugin.py --examples keeps them)

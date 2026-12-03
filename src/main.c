@@ -67,7 +67,7 @@ static void show(void) { send(arc_screen_plain_list(&zx_screen, list, quiet, siz
 // a message, for good: RESET goes back to the menu
 static void __attribute__((noreturn)) stop(const char *note, const char *const lines[], int n) {
     cvf_note(note);
-    for (int r = 4; r < 24; r++) text(r, "", 15);
+    for (int r = 5; r < 24; r++) text(r, "", 15);
     for (int i = 0; i < n; i++) text(7 + 2 * i, lines[i], i ? 14 : 15);
     text(21, "RESET: BACK TO THE MENU", 14);
     for (;;) show();
@@ -208,9 +208,10 @@ int main(void) {
         // the note, once a second: pictures a second, lists the console ran
         // again because the next was late, and the longest a list took
         t_note += 1000000;
-        static char note[33];
+        static char note[80];
         snprintf(note, sizeof note, "ZAXXON %lu/s %lu late %lu.%lums", (unsigned long)(zxpic_stats.pictures - pictures),
                  (unsigned long)arc_late(&late, cvf_frames(), cvf_waiting()), (unsigned long)(worst / 1000), (unsigned long)(worst / 100 % 10));
+        note[32] = 0;                   // (as much as the menu shows)
         cvf_note(note);
         pictures = zxpic_stats.pictures;
     }
