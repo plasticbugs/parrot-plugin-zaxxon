@@ -12,7 +12,7 @@ zip=${1:?usage: compare.sh ZAXXON.ZIP OUT [attract|play1|play0 ...]}; out=${2:?u
 [ $# -gt 0 ] || set -- attract play1 play0
 mkdir -p "$out"
 "$here/build_host.sh" "$out/zx_host"
-cc -std=gnu11 -O2 -Wall -Wextra -I"$r/src" -I"$r/sim" "$here/snd_host.c" "$r/src/zxsnd.c" "$r/sim/psg.c" -lm -o "$out/snd_host"
+cc -std=gnu11 -O2 -Wall -Wextra -I"$r/src" -I"$r/sim" -I"$r/sdk/firmware/revc/sdk" "$here/snd_host.c" "$r/src/zxsnd.c" "$r/sim/psg.c" -lm -o "$out/snd_host"
 c=$r/tools/mame-compare; bad=0
 for run; do
     case $run in
