@@ -68,13 +68,13 @@ makes `build/ZAXXON.CVP`. Copy it to `/PLUGINS/ARCADE` on the card.
 
 ## Testing
 
-`test/run.sh zaxxon zaxxon-noroms zaxxon-play zaxxon-dips` runs the plugin on a model of the console, then plays what it sent to the SDK's kernel in MAME. The last two play the game, so they need your own ROM set on a card image, and they're left out without it:
+`test/run.sh` runs the plugin on a model of the console, then plays what it sent to the SDK's kernel in MAME. The last two play the game, so they need your own ROM set on a card image, and they're left out without it:
 
 ```sh
 mkdir -p /tmp/card/ARCADE && cp zaxxon.zip /tmp/card/ARCADE
 head -c 16 /dev/zero > /tmp/card/ARCADE/zaxxon.dip      # (the cart's menu makes this one)
 tools/mkcard.sh /tmp/card /tmp/zaxxon-card.img fat32 mbr
-ZAXXON_CARD=/tmp/zaxxon-card.img test/run.sh zaxxon zaxxon-noroms zaxxon-play zaxxon-dips
+ZAXXON_CARD=/tmp/zaxxon-card.img test/run.sh
 ```
 
 `test/zx/compare.sh zaxxon.zip OUT` compares the board with MAME 0.288, frame by frame, in the attract mode and in three recorded games. `test/zx/bench.sh zaxxon.zip OUT` counts what each list costs on the cart.

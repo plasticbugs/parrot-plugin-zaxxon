@@ -126,7 +126,7 @@ if wanted zaxxon; then                  # no card: it says so
 fi
 if wanted zaxxon-nozip; then           # a card without the ROM set on it
     tree "$out/card"
-    run zaxxon-nozip "$kit/src" --card "$out/card" --ms 3000
+    run zaxxon-nozip-folder "$kit/src" --card "$out/card" --ms 3000
     expect 'note "ZAXXON: ' 'back to the menu'
 fi
 # ---- the examples ----

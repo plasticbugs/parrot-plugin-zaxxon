@@ -286,6 +286,11 @@ if wanted zaxxon-noroms; then
     PC_CARD=$out/card-noroms.cdr PC_NEED0=/ARCADE/zaxxon.zip PC_END=3000 \
         run zaxxon-noroms "$kit/src" 'note "ZAXXON: 17 ROMs missing"' 'back to the menu'
 fi
+if wanted zaxxon-nozip; then            # a card with other things on it
+    printf 'Hello from the card.\n' >"$out/hello.txt"
+    card "MS-DOS FAT32:MBRSPUD:nozip" "$out/hello.txt=/NOTES/hello.txt"
+    PC_CARD=$out/card-nozip.cdr PC_END=3000 run zaxxon-nozip "$kit/src" 'note "ZAXXON: 17 ROMs missing"' 'back to the menu'
+fi
 if wanted zaxxon-play; then
     if [ -z "${ZAXXON_CARD:-}" ]; then echo "zaxxon-play: no ZAXXON_CARD, left out"; else
         cp "$ZAXXON_CARD" "$out/card-play.cdr"      # (the run writes the DIP page's file)
