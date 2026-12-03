@@ -465,12 +465,18 @@ static void lay_play(const zx_video_t *v) {
     for (int r = 8; r <= 20; r++) want[(r - 3) * 32 + 1] = char_key(v, r, 0);          // the altitude
     for (int y = 0; y < CELLS; y++)
         for (int x = 0; x < CELLS; x++) want[y * 32 + PLAY_COL + x] = K_PLAY;
-    // messages over the play area, at the arcade's size, in the middle
+    // messages over the play area, at the arcade's size, in the middle (the
+    // title reaches into the margin: the enemy planes' count makes way)
+    bool wide = false;
     for (int r = 7; r <= 24; r++)
         for (int c = 1; c < 28; c++) {
             const uint8_t t = character(v, r, c);
             if (t == 0x10 || t == 0x60 || slope(t) || (r > 20 && t >= 0x80)) continue;
-            const int row = (r * 6 + 3) >> 3, col = c - 1;
+            const int row = r - 5, col = c - 1;     // (18 rows, in the play area's 21)
+            if (col >= 24 && row >= 12 && row <= 14 && !wide) {
+                for (int k = 0; k < 21; k++) want[(12 + k / 7) * 32 + 24 + k % 7] = K_BLANK;
+                wide = true;
+            }
             want[row * 32 + col] = char_key(v, r, c);
         }
 }
