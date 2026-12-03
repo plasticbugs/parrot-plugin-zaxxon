@@ -7,7 +7,7 @@ each at the millisecond its frame is at when the game's first list is made
 at MS. The coin is keypad *, player 1's start keypad 1."""
 import sys
 
-T = 59736 / 3579545 * 1000              # a list
+T = 16.683                              # a TV frame on the model (test/host/host.c's FRAME_US)
 ms0 = float(sys.argv[3])
 frames = int(sys.argv[4]) if len(sys.argv) > 4 else 1 << 30
 events = {}

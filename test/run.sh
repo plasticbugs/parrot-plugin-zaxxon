@@ -286,7 +286,9 @@ fi
 if wanted zaxxon-play; then
     if [ -z "${ZAXXON_CARD:-}" ]; then echo "zaxxon-play: no ZAXXON_CARD, left out"; else
         cp "$ZAXXON_CARD" "$out/card-play.cdr"      # (the run writes the DIP page's file)
-        PC_CARD=$out/card-play.cdr PC_NEED0=/ARCADE/zaxxon.zip PC_END=${ZAXXON_MS:-60000} PC_SCRIPT="$(cat "$kit/test/zx/play.script")" \
+        # the recorded game, whose first list the plugin makes at 776 ms on the model (772 to 780 play it list for list)
+        python3 "$kit/test/zx/pcscript.py" "$kit/test/zx/play1.txt" "$out/play.script" 776
+        PC_CARD=$out/card-play.cdr PC_NEED0=/ARCADE/zaxxon.zip PC_END=${ZAXXON_MS:-60000} PC_SCRIPT="$(cat "$out/play.script")" \
             run zaxxon-play "$kit/src" 'note "ZAXXON [0-9]+/s 0 late' 'back to the menu'
     fi
 fi

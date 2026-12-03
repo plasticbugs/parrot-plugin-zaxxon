@@ -63,42 +63,42 @@ static bool sound(int k, int t, note_t *n) {
     switch (k) {
     case ZXS_CANNON:                    // a zap: 2,400 Hz down to 300 in a seventh of a second
         n->period = 46 + 5 * t * t;
-        n->att = 2 + t;
+        n->att = 1 + t;
         return t < 9;
     case ZXS_SHOT:                      // a lower one, slower
         n->period = 130 + 28 * t;
-        n->att = 2 + t * 3 / 4;
+        n->att = 1 + t * 3 / 4;
         return t < 14;
     case ZXS_ALARM2:                    // a quick trill
         n->period = s.beat / 3 & 1 ? 79 : 94;
-        n->att = 5;
+        n->att = 4;
         return t < 6;
     case ZXS_ALARM3:                    // three beeps
         n->period = 140;
-        n->att = t % 12 < 8 ? 3 : 15;
+        n->att = t % 12 < 8 ? 2 : 15;
         return t < 36;
     case ZXS_HOMING: {                  // a siren
         const int w = t % 16;
         n->period = 110 + 9 * (w < 8 ? w : 16 - w);
-        n->att = 5;
+        n->att = 4;
         return true;
     }
     case ZXS_LASER: {                   // a buzz, 120 to 360 Hz, a new pitch each frame
         static const uint16_t p[4] = {932, 466, 621, 311};
         n->period = p[t & 3];
-        n->att = t & 8 ? 6 : 4;
+        n->att = t & 8 ? 5 : 3;
         return true;
     }
     case ZXS_BATTLESHIP: {              // whoops, from 140 to 450 Hz
         const int w = t % 24;
         n->period = 800 - 23 * w;
-        n->att = w < 18 ? 4 : w - 14;
+        n->att = w < 18 ? 3 : w - 15;
         return true;
     }
     // the noise: the period is its clock's
     case ZXS_S_EXP:                     // a burst that falls for half a second
         n->period = 20 + 7 * t;
-        n->att = t < 4 ? 1 : 1 + t / 2;
+        n->att = t < 4 ? 0 : (t - 2) / 2;
         return t < 28;
     case ZXS_M_EXP:                     // a long one, with a second burst in it
         n->period = t < 14 ? 30 + 10 * t : 60 + 6 * (t - 14);
@@ -106,16 +106,16 @@ static bool sound(int k, int t, note_t *n) {
         return t < 112;
     case ZXS_BASE_MISSILE:              // a rush that rises as it goes off
         n->period = t < 50 ? 170 - 3 * t : 20;
-        n->att = t < 8 ? 10 - t / 2 : t < 34 ? 6 : 6 + (t - 34) / 3;
+        n->att = t < 8 ? 8 - t / 2 : t < 34 ? 4 : 4 + (t - 34) / 3;
         return t < 60;
     case ZXS_SHIP_C:                    // the flight: a steady roar,
         n->period = 60 + (t & 2);
-        n->att = 8 + (3 - s.vol);
+        n->att = 6 + (3 - s.vol);
         return true;
     case ZXS_SHIP_D: {                  // and a deeper one that comes and goes
         const int w = t / 6 % 8;
         n->period = 190 + 6 * (w < 4 ? w : 8 - w);
-        n->att = 7 + (3 - s.vol) + (w >= 3 && w <= 5);
+        n->att = 5 + (3 - s.vol) + (w >= 3 && w <= 5);
         return true;
     }
     }
