@@ -1,0 +1,10 @@
+400 coin ff
+408 coin 0
+428 coin ff
+436 coin 0
+484 start2 ff
+494 start2 0
+700 fire ff
+704 fire 0
+800 up ff
+860 up 0

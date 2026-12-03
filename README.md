@@ -77,4 +77,4 @@ tools/mkcard.sh /tmp/card /tmp/zaxxon-card.img fat32 mbr
 ZAXXON_CARD=/tmp/zaxxon-card.img test/run.sh zaxxon zaxxon-noroms zaxxon-play zaxxon-dips
 ```
 
-`test/zx/compare.sh zaxxon.zip OUT` compares the board with MAME 0.288, frame by frame, in the attract mode and in two recorded games. `test/zx/bench.sh zaxxon.zip OUT` counts what each list costs on the cart.
+`test/zx/compare.sh zaxxon.zip OUT` compares the board with MAME 0.288, frame by frame, in the attract mode and in three recorded games. `test/zx/bench.sh zaxxon.zip OUT` counts what each list costs on the cart.

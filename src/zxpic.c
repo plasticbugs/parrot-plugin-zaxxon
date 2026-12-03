@@ -460,7 +460,8 @@ static void draw_char(unsigned cell, uint16_t key) {
 static void lay_play(const zx_video_t *v) {
     static const struct { uint8_t r, c, n, row, col; } part[] = {
         {0, 0, 3, 1, 24}, {0, 4, 6, 2, 24},             // TOP and its score
-        {2, 0, 3, 4, 24}, {2, 4, 6, 5, 24},             // 1UP (2UP)
+        {2, 0, 3, 4, 24}, {2, 4, 6, 5, 24},             // 1UP
+        {4, 0, 3, 7, 24}, {4, 4, 6, 8, 24},             // 2UP (blank with one player)
         {25, 21, 5, 12, 24}, {26, 21, 5, 13, 24}, {27, 21, 5, 14, 24},   // the enemy planes left
         {31, 15, 7, 17, 24}, {31, 23, 4, 18, 26},       // the (c) line
         {28, 0, 28, 21, 2}, {29, 0, 28, 22, 2}, {30, 0, 28, 23, 2}};    // the ships left, the bases won, the fuel
