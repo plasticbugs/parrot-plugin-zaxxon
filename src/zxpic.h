@@ -37,8 +37,8 @@
 #define ZXPIC_WORLD_BYTES (1536u * 192u * 2u)   // of the PSRAM
 
 // the picture's tables, from the ROMs; world is ZXPIC_WORLD_BYTES of the
-// PSRAM (cached). The ROMs can go once zxpic_prepare() has said 100, but
-// for the colour PROM.
+// PSRAM (cached). The ROMs can be there too, and stay: the characters are
+// read from them as they change.
 void zxpic_init(arc_screen_t *s, const zx_roms_t *roms, uint8_t *world);
 // a piece of the world's making (a few ms each); how much is done, 0-100
 int zxpic_prepare(void);

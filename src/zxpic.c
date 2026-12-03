@@ -23,6 +23,7 @@ zxpic_stats_t zxpic_stats;
 static arc_screen_t *scr;
 static const zx_roms_t *rom;
 static uint8_t *world;                  // [u / 2][v][2]: the run that starts at column u (even), row v: pattern, colours
+static uint8_t char_col[256];           // the characters' colours, by row and 4 columns
 static uint8_t tms_of[256];             // the board's 256 pens as TMS9918 colours
 static uint8_t small[64][24][24];       // the sprites at 3/4, turned as the player sees them: pens 0-7 (0: none)
 
@@ -431,7 +432,7 @@ static uint8_t over[CELLS * CELLS];     // a message's character over the play a
 static uint16_t char_key(const zx_video_t *v, int r, int c) {
     const uint8_t t = character(v, r, c);
     if (t == 0x60) return K_BLANK;
-    return (uint16_t)(t | (rom->prom[0x100 + r + 32 * ((29 - c) >> 2)] & 15) << 8 | (v->fg_col ? 0x1000 : 0));
+    return (uint16_t)(t | char_col[r + 32 * ((29 - c) >> 2)] << 8 | (v->fg_col ? 0x1000 : 0));
 }
 
 static void draw_char(unsigned cell, uint16_t key) {
@@ -698,7 +699,10 @@ void zxpic_init(arc_screen_t *s, const zx_roms_t *roms, uint8_t *w) {
     scr = s;
     rom = roms;
     world = w;
-    for (int i = 0; i < 256; i++) tms_of[i] = tms(roms->prom[i]);
+    for (int i = 0; i < 256; i++) {
+        tms_of[i] = tms(roms->prom[i]);
+        char_col[i] = roms->prom[0x100 + i] & 15;
+    }
     for (int c = 0; c < 256; c++) flash2[c] = (uint8_t)(flash[c >> 4] << 4 | flash[c & 15]);
     memset(cuts, 0, sizeof cuts);
     next_cut = 0;

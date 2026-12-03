@@ -17,8 +17,16 @@ set(BUILD_EPOCH 1796256000)
 set(CMAKE_C_COMPILER_LAUNCHER ${CMAKE_COMMAND} -E env SOURCE_DATE_EPOCH=${BUILD_EPOCH})
 set(CMAKE_CXX_COMPILER_LAUNCHER ${CMAKE_COMMAND} -E env SOURCE_DATE_EPOCH=${BUILD_EPOCH})
 
-add_executable(zaxxon src/main.c)
-parrotcart_frames(zaxxon)           # a whole picture every TV frame: the frame kernel
+add_executable(zaxxon src/main.c src/zxgame.c src/zx.c src/zxpic.c src/zxsnd.c
+    ${PARROTCART_DIR}/lib/arcade/arclist.c ${PARROTCART_DIR}/lib/arcade/arcdac.c
+    ${PARROTCART_DIR}/lib/arcade/arcscreen.c ${PARROTCART_DIR}/lib/arcade/arcroms.c
+    ${PARROTCART_DIR}/lib/dips/dips.c ${PARROTCART_DIR}/lib/dips/dipscard.c
+    ${PARROTCART_SDK}/sdk/swzip.c)
+# (the board, the picture and the lists: everything that runs each TV frame)
+set_source_files_properties(src/zx.c src/zxpic.c src/zxgame.c ${PARROTCART_DIR}/lib/arcade/arcscreen.c
+    PROPERTIES COMPILE_OPTIONS "-O3;-fno-data-sections")
+target_compile_definitions(zaxxon PRIVATE Z80_COMPACT=1 Z80_NO_TRACE=1)   # (12 KB less code than the core's usual build)
+parrotcart_frames(zaxxon)           # plain lists, one a TV frame: tones and noise, no samples
 
 # The features (docs/features.md). Each one links its code, sets up the
 # USB port with only what it needs, and puts its flag in the .CVP's USES:
@@ -31,6 +39,8 @@ parrotcart_frames(zaxxon)           # a whole picture every TV frame: the frame 
 cvcart_features(zaxxon PADS PSRAM CARD)
 
 # The plugin (docs/plugin-rules.md): the ID is yours for good; the version
-# is the release's tag without its v.
+# is the release's tag without its v. The menu asks for the ROM set it
+# NEEDS, and makes the DIP page's file beside it (USES dips).
 cvcart_plugin(zaxxon ID parrotcart.zaxxon NAME "Zaxxon" VERSION 0.1.0 BY "Parrot Cart"
-              ICON src/icon.txt README README.md FILE ZAXXON.CVP)
+              NEEDS /ARCADE/zaxxon.zip USES dips
+              ICON src/icon.txt README CART-README.md FILE ZAXXON.CVP)
