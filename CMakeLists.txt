@@ -41,6 +41,6 @@ cvcart_features(zaxxon PADS PSRAM CARD)
 # The plugin (docs/plugin-rules.md): the ID is yours for good; the version
 # is the release's tag without its v. The menu asks for the ROM set it
 # NEEDS, and makes the DIP page's file beside it (USES dips).
-cvcart_plugin(zaxxon ID parrotcart.zaxxon NAME "Zaxxon" VERSION 0.1.2 BY "Parrot Cart"
+cvcart_plugin(zaxxon ID parrotcart.zaxxon NAME "Zaxxon" VERSION 0.1.3 BY "Parrot Cart"
               NEEDS /ARCADE/zaxxon.zip USES dips
               ICON src/icon.txt README CART-README.md FILE ZAXXON.CVP)
