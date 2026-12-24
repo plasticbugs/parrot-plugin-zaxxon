@@ -1,3 +1,5 @@
-A new menu icon, the Zaxxon ship. The game is the same as 0.1.1.
+Changes since 0.1.2:
 
-Source: https://github.com/plasticbugs/parrot-plugin-zaxxon/tree/v0.1.2
+- On a Collectorvision Phoenix, going back to the menu could leave a black screen for about 20 seconds. The menu comes back right away now. Update the cart to firmware 1.27 too, which has the same fix for the menu, ColecoVision and Movies.
+
+Source: https://github.com/plasticbugs/parrot-plugin-zaxxon/tree/v0.1.3
